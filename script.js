@@ -1,9 +1,9 @@
-// typing line
-const lines=["Currently building: Java, Node and React projects.","Practising DSA in Java on LeetCode.","Exploring cloud on AWS and computer vision."];
+// typing effect
+const roles=["Full-Stack Developer","Problem Solver","Builder","ISE Student","AI & ML Developer","Python Developer"];
 let li=0,ci=0,del=false;const t=document.getElementById("typed");
-(function tick(){const w=lines[li];t.textContent=w.slice(0,ci);
+(function tick(){const w=roles[li];t.textContent=w.slice(0,ci);
  if(!del&&ci<w.length){ci++;setTimeout(tick,45)}else if(!del){del=true;setTimeout(tick,1800)}
- else if(ci>0){ci--;setTimeout(tick,20)}else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}})();
+ else if(ci>0){ci--;setTimeout(tick,20)}else{del=false;li=(li+1)%roles.length;setTimeout(tick,300)}})();
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv,.proj,.mf").forEach(el=>io.observe(el));
