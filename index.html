@@ -87,11 +87,11 @@
   <figure class="fig rv"><svg viewBox="0 0 300 330"><path d="M40 260 V60 M40 260 H260" style="--l:420"/><polyline class="a" points="60,220 110,170 150,190 200,110 250,80" style="--l:330"/><rect x="70" y="240" width="20" height="10" style="--l:80"/><rect x="120" y="230" width="20" height="20" style="--l:100"/><rect x="170" y="215" width="20" height="35" style="--l:130"/></svg><figcaption>Fig. 4 &mdash; clean, store, chart</figcaption></figure></section>
 
 <section class="proj" data-i="5"><div class="num">05</div>
-  <div class="body rv"><h2>LearnMate AI</h2><div class="tag">A study app that answers only from the notes you upload.</div>
-    <p>You upload a PDF and ask it questions. The backend pulls the text out page by page, splits it into overlapping chunks, and embeds each chunk with Gemini, storing it in ChromaDB with its page number attached.</p>
+  <div class="body rv"><h2>LearnMate AI</h2><div class="tag">A study app that answers from the notes you upload.</div>
+    <p>You upload a PDF and ask it questions. The backend uses pypdf to pull text out page by page and splits it into overlapping chunks. Gemini embeds each chunk, and a cosine-similarity index keeps track of its page number.</p>
     <p>When you ask something, it retrieves the closest chunks and sends them to Gemini with instructions to answer only from those sources. Every answer lists the page it came from, and it says so when the material doesn't cover the question.</p>
     <p>The same document becomes a five-question quiz or a flashcard deck. Those run in Gemini's JSON mode, and the shape is checked in Python before anything reaches the screen. A smoke test drives the whole flow against a fake Gemini client, so it runs with no API key.</p>
-    <div class="chips"><span>React</span><span>Vite</span><span>FastAPI</span><span>Gemini API</span><span>RAG</span><span>ChromaDB</span><span>PyMuPDF</span></div>
+    <div class="chips"><span>React</span><span>Vite</span><span>FastAPI</span><span>Gemini API</span><span>RAG</span><span>Cosine retrieval</span><span>pypdf</span></div>
     <div class="btns"><a class="btn" href="https://github.com/ChidanandB16/LearnMate-AI" target="_blank" rel="noopener">View code &rarr;</a></div></div>
   <figure class="fig rv"><svg viewBox="0 0 300 330"><rect x="34" y="36" width="132" height="176" rx="6" style="--l:760"/><path d="M56 72 h88 M56 96 h88 M56 120 h56" style="--l:210"/><circle class="a" cx="150" cy="176" r="34" style="--l:240"/><path class="a" d="M174 200 l26 26" style="--l:80"/><circle cx="222" cy="76" r="7" style="--l:60"/><circle cx="258" cy="106" r="7" style="--l:60"/><circle cx="206" cy="128" r="7" style="--l:60"/><path class="a" d="M228 82 l26 20 M252 112 l-40 12 M222 82 l-12 40" style="--l:120"/><rect x="120" y="246" width="150" height="62" rx="10" style="--l:560"/><path d="M142 272 h100 M142 290 h64" style="--l:180"/><path d="M150 308 v16 l16 -16" style="--l:60"/></svg><figcaption>Fig. 5 &mdash; your notes, then the answer</figcaption></figure></section>
 
@@ -108,7 +108,7 @@
       <div class="sk"><h3>Languages &amp; backend</h3><p>Java (Spring Boot), Python (Django), JavaScript (ES6+), TypeScript, Node.js, Express, REST APIs</p></div>
       <div class="sk"><h3>Frontend</h3><p>React.js, Next.js, Angular, HTML5, CSS3, Tailwind CSS, Bootstrap</p></div>
       <div class="sk"><h3>Databases</h3><p>PostgreSQL, MySQL, MongoDB, Mongoose</p></div>
-      <div class="sk"><h3>AI &amp; LLM</h3><p>Gemini API (generation and embeddings), retrieval-augmented generation, ChromaDB, prompt design, JSON-mode structured output</p></div>
+      <div class="sk"><h3>AI &amp; LLM</h3><p>Gemini API (generation and embeddings), retrieval-augmented generation, cosine similarity, prompt design, JSON-mode structured output</p></div>
       <div class="sk"><h3>DevOps &amp; tools</h3><p>AWS (EC2, S3), Git, GitHub, Jenkins, Maven, Ansible, Postman, JWT</p></div>
       <div class="sk"><h3>Core CS</h3><p>Data structures &amp; algorithms, system design, OOP, operating systems, AI/ML foundations</p></div>
     </div>
